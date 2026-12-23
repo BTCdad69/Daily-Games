@@ -452,7 +452,8 @@ form input{flex:1;min-width:8rem;padding:.5rem;border:1px solid var(--border);bo
 <script>
 const DEFAULT_GAMES=[
   {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link'},
-  {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'embed'}
+  {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'embed'},
+  {id:'wordle',name:'Wordle',url:'https://www.nytimes.com/games/wordle/index.html',mode:'link'}
 ];
 const store={
   get(k){try{return JSON.parse(localStorage.getItem('dg_'+k));}catch(e){return null;}},
@@ -541,7 +542,7 @@ function renderManage(){
   const f=el('form',{},[ni,ui,el('button',{type:'submit',className:'primary',textContent:'Add game'})]);
   f.onsubmit=e=>{e.preventDefault();let url=ui.value.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;games.push({id:'g'+Date.now().toString(36),name:ni.value.trim(),url,mode:'embed'});commit();};
   mg.append(f,el('p',{className:'meta',textContent:'Tip: if a game shows up blank, switch it to "Opens in Safari".'}));
-  const reset=el('button',{textContent:'Reset to Krillion + PaintSwirl'});reset.onclick=()=>{games=DEFAULT_GAMES.map(g=>({...g}));commit();};
+  const reset=el('button',{textContent:'Reset to Krillion + PaintSwirl + Wordle'});reset.onclick=()=>{games=DEFAULT_GAMES.map(g=>({...g}));commit();};
   mg.append(reset);
 }
 function move(i,d){const [g]=games.splice(i,1);games.splice(i+d,0,g);commit();}
