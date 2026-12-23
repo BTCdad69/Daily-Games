@@ -524,7 +524,7 @@ label.chk{display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin-top:.
 </nav>
 
 <script>
-const VERSION='9';
+const VERSION='10';
 const DEFAULT_GAMES=[
   {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link',icon:'🦐',color:'rgba(255,107,107,.2)'},
   {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link',icon:'🎨',color:'rgba(168,85,247,.2)'},
@@ -798,7 +798,7 @@ function rewardCards(){
   if(justClaimed){
     const b=el('button',{className:'primary',textContent:'Copy Cashu token'});b.onclick=()=>copyText(justClaimed.tk,b);
     out.push(el('div',{className:'reward'},[el('b',{textContent:'🎉 You won '+justClaimed.amt+' sats!'}),
-      el('div',{textContent:'Paste it into a Cashu wallet now. Until you do, someone else who hits 7 days could still grab it.'}),
+      el('div',{textContent:'⚠️ The sats aren’t yours yet! Others can claim this same token, but only ONE person can redeem it. The first to paste it into a Cashu wallet gets the sats, so redeem it now.'}),
       el('div',{className:'token',textContent:justClaimed.tk}),b,howToRedeem(),
       el('div',{className:'meta',textContent:'It’s also saved in 👛 Wallet.'})]));
     return out;
@@ -806,9 +806,9 @@ function rewardCards(){
   const it=offer(),cyc=cycleDays();
   if(it&&cyc>=7){
     const b=el('button',{className:'gold',textContent:'Claim '+it.amt+' sats'});b.onclick=()=>claim(b);
-    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎁 Claim '+it.amt+' sats for completing all 7 days!'}),el('div',{textContent:'You’re the first to get here — grab it before someone else does.'}),b]));
+    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎁 Claim '+it.amt+' sats for completing all 7 days!'}),el('div',{textContent:'⚠️ Heads up: more than one person can claim this token, but only ONE person can redeem it. The first to paste it into a Cashu wallet gets the sats. See 👛 Wallet for how.'}),b]));
   }else if(it){
-    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎁 '+it.amt+' sats up for grabs'}),el('div',{textContent:'The first person to finish all games 7 days in a row claims it. You’re at '+cyc+'/7.'})]));
+    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎁 '+it.amt+' sats up for grabs'}),el('div',{textContent:'Finish all games 7 days in a row to claim it. You’re at '+cyc+'/7.'}),el('div',{className:'meta',textContent:'More than one person can claim it, but only the first to redeem it in a Cashu wallet gets the sats.'})]));
   }else{
     const nx=nextUnlock();
     if(nx)out.push(el('div',{className:'reward plain'},[el('b',{textContent:'⏳ Next reward unlocks '+niceDate(nx.avail)}),el('div',{className:'meta',textContent:'Keep your streak going so you’re ready.'})]));
@@ -839,6 +839,7 @@ function renderWallet(){
     p.append(el('div',{className:'reward plain'},[el('b',{textContent:'No sats yet'}),el('div',{className:'meta',textContent:'When a reward is up, the first person to finish all games 7 days in a row can claim it in 🔥 Streak. Your tokens are kept here.'})]));
     return;
   }
+  p.append(el('div',{className:'reward'},[el('b',{textContent:'⚠️ Claiming isn’t the same as receiving'}),el('div',{textContent:'More than one person can claim the same token, but only ONE person can redeem it. The sats go to whoever pastes it into a Cashu wallet first. Redeem as soon as you can.'})]));
   p.append(el('div',{className:'reward plain'},[el('b',{textContent:'How to get your sats'}),howToRedeem()]));
   p.append(el('h3',{textContent:'Your tokens'}));
   claims.slice().sort((a,b)=>a.date<b.date?1:-1).forEach(c=>{
