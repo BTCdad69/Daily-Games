@@ -397,9 +397,6 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Daily Games">
 <title>Daily Games</title>
 <style>
@@ -452,7 +449,7 @@ form input{flex:1;min-width:8rem;padding:.5rem;border:1px solid var(--border);bo
 <script>
 const DEFAULT_GAMES=[
   {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link'},
-  {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'embed'},
+  {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link'},
   {id:'wordle',name:'Wordle',url:'https://www.nytimes.com/games/wordle/index.html',mode:'link'}
 ];
 const store={
@@ -503,7 +500,7 @@ function render(){
       el('div',{className:'big',textContent:isDone(cur.id)?'✅':'🎮'}),
       el('div',{textContent:cur.name,style:'font-size:1.3rem'}),
       a,
-      el('div',{className:'meta',textContent:'Opens in Safari. When you\'re finished, come back here and tap Done.'})
+      el('div',{className:'meta',textContent:'Opens in a new Safari tab. When you\'re finished, switch back to this tab and tap Done.'})
     );
   }
 
