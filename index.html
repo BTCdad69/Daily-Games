@@ -398,186 +398,309 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Daily Games">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
 <title>Daily Games</title>
 <style>
-:root{--bg:#fff;--text:#111;--muted:#777;--border:#e5e5e5;--track:#f1f1f1;--accent:#2563eb;--green:#16a34a;--amber:#b45309}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--text:#eee;--muted:#999;--border:#2a2a2a;--track:#222;--accent:#60a5fa;--green:#4ade80;--amber:#fbbf24}}
-*{box-sizing:border-box}
+:root{--bg:#f6f6f8;--card:#fff;--text:#111;--muted:#6b6b76;--border:#e4e4ea;--track:#ececf1;--accent:#2563eb;--green:#16a34a;--greenbg:#e6f6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#1b1b20;--text:#f2f2f5;--muted:#9a9aa5;--border:#2a2a31;--track:#26262d;--accent:#60a5fa;--green:#4ade80;--greenbg:#15291c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--text);font-family:-apple-system,system-ui,sans-serif;padding-top:env(safe-area-inset-top)}
 button,a.btn,input{font:inherit;color:inherit}
-button,a.btn{background:var(--track);border:0;border-radius:.6rem;padding:.55rem .9rem;text-decoration:none;cursor:pointer;display:inline-block}
+button,a.btn{background:var(--track);border:0;border-radius:.75rem;padding:.6rem 1rem;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
 .primary{background:var(--accent)!important;color:#fff!important}
-header{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border-bottom:1px solid var(--border)}
-.steps{display:flex;gap:.35rem;flex:1;overflow-x:auto;scrollbar-width:none}
-.step{white-space:nowrap;border-radius:999px;font-size:.85rem;padding:.35rem .75rem}
-.step.cur{outline:2px solid var(--accent)}
-.step.done{color:var(--green)}
-.meta{font-size:.8rem;color:var(--muted)}
-main{flex:1;position:relative;min-height:0;overflow:auto}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow:auto;padding:1.1rem 1rem 1.5rem;max-width:44rem;width:100%;margin:0 auto}
+/* home */
+h1{font-size:1.7rem;margin:0}
+h2{font-size:1.35rem;margin:0 0 .75rem}
+h3{font-size:1rem;margin:1.5rem 0 .25rem;color:var(--muted)}
+.date{color:var(--muted);font-size:.9rem;margin-top:.15rem}
+.progress{height:.5rem;background:var(--track);border-radius:999px;overflow:hidden;margin:1rem 0 .4rem}
+.progress>div{height:100%;background:var(--green);border-radius:999px;transition:width .4s}
+.ptext{font-size:.85rem;color:var(--muted)}
+.cta{width:100%;margin-top:1rem;padding:.95rem;font-size:1.05rem}
+.banner{margin-top:1rem;padding:1rem;border-radius:1rem;background:var(--greenbg);text-align:center;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.75rem;margin-top:1rem}
+.tile{position:relative;aspect-ratio:1;background:var(--card);border:1px solid var(--border);border-radius:1.2rem;flex-direction:column;gap:.5rem;padding:.75rem;text-align:center}
+.tile .ic{font-size:2.4rem;line-height:1;width:4rem;height:4rem;border-radius:1.1rem;display:flex;align-items:center;justify-content:center}
+.tile .nm{font-size:1rem;line-height:1.2;word-break:break-word}
+.tile .st{font-size:.75rem;color:var(--muted)}
+.tile.done{background:var(--greenbg);border-color:transparent}
+.tile.done .st{color:var(--green)}
+.tile.next{border:2px solid var(--accent)}
+.tile.next .st{color:var(--accent)}
+.check{position:absolute;top:.55rem;right:.65rem;color:var(--green);font-size:1.1rem}
+/* bottom nav */
+nav{display:flex;border-top:1px solid var(--border);background:var(--card);padding:.3rem .5rem calc(.3rem + env(safe-area-inset-bottom))}
+nav button{background:none;flex:1;flex-direction:column;gap:.15rem;font-size:.72rem;color:var(--muted);padding:.4rem}
+nav button .ni{font-size:1.4rem;line-height:1}
+nav button.on{color:var(--accent)}
+/* game */
+.gbar{display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem;border-bottom:1px solid var(--border);background:var(--card)}
+.gbar .t{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbar button{background:none;padding:.45rem .6rem;color:var(--accent)}
+.gbar .cnt{font-size:.8rem;color:var(--muted);min-width:4.5rem;text-align:right;padding-right:.4rem}
+.gbody{flex:1;position:relative;min-height:0;overflow:auto}
 iframe{border:0;width:100%;height:100%;position:absolute;inset:0;background:#fff}
-.bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
-.bar .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;gap:.9rem;padding:1.5rem}
-.big{font-size:3rem}
-.panel{padding:1rem;max-width:40rem;margin:0 auto}
-.row{display:flex;align-items:center;gap:.4rem;padding:.5rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
-.row .grow{flex:1;min-width:8rem}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;gap:1rem;padding:1.5rem}
+.gic{font-size:3.8rem;width:7rem;height:7rem;border-radius:1.8rem;display:flex;align-items:center;justify-content:center}
+.gname{font-size:1.5rem}
+.big{font-size:1.15rem;padding:.95rem 1.8rem}
+.meta{font-size:.85rem;color:var(--muted);max-width:22rem;line-height:1.4}
+.gfoot{display:flex;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--card)}
+.gfoot .main{flex:1;padding:.9rem}
+.gfoot .undo{flex:1;padding:.9rem}
+/* stats + settings */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.stats div{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:.9rem .5rem;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-size:1.7rem;font-weight:normal;color:var(--text)}
+.week{display:flex;justify-content:space-between;gap:.3rem;margin-top:.5rem}
+.day{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
+.dot{width:2.2rem;height:2.2rem;border-radius:50%;margin:0 auto .3rem;background:var(--track);display:flex;align-items:center;justify-content:center;color:#fff}
+.dot.on{background:var(--green)}
+.row{display:flex;align-items:center;gap:.4rem;padding:.6rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.row .ic{font-size:1.4rem;width:2.4rem;height:2.4rem;border-radius:.7rem;display:flex;align-items:center;justify-content:center}
+.row .grow{flex:1;min-width:7rem}
 .url{font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-form{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-form input{flex:1;min-width:8rem;padding:.5rem;border:1px solid var(--border);border-radius:.5rem;background:transparent}
+.row button{padding:.4rem .6rem;font-size:.85rem}
+form{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+form input{flex:1;min-width:7rem;padding:.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--card)}
+form input.small{flex:0 0 4.5rem;min-width:0;text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header>
-  <div class="steps" id="steps"></div>
-  <span class="meta" id="meta"></span>
-  <button id="manageBtn" aria-label="Edit games">⚙︎</button>
-</header>
-<main>
-  <div id="frames"></div>
-  <div id="linkView" class="center" hidden></div>
-  <div id="allDone" class="center" hidden></div>
-  <div id="manage" class="panel" hidden></div>
-</main>
-<div class="bar" id="bar">
-  <span class="name" id="curName"></span>
-  <a class="btn" id="openBtn" target="_blank" rel="noopener">↗ Open</a>
-  <button class="primary" id="doneBtn">Done ✓</button>
-</div>
+
+<section class="view" id="home">
+  <div class="scroll">
+    <h1>Daily Games</h1>
+    <div class="date" id="date"></div>
+    <div class="progress"><div id="pbar"></div></div>
+    <div class="ptext" id="ptext"></div>
+    <div id="homeCta"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="view" id="game" hidden>
+  <div class="gbar">
+    <button id="backBtn">‹ Home</button>
+    <div class="t" id="gTitle"></div>
+    <span class="cnt" id="gCount"></span>
+  </div>
+  <div class="gbody"><div id="frames"></div><div class="center" id="linkView"></div></div>
+  <div class="gfoot">
+    <a class="btn" id="openBtn" target="_blank" rel="noopener" title="Open in Safari">↗</a>
+    <button class="main primary" id="doneBtn">Done ✓</button>
+  </div>
+</section>
+
+<section class="view" id="panel" hidden>
+  <div class="scroll" id="panelBody"></div>
+</section>
+
+<nav id="nav">
+  <button id="navStats"><span class="ni">🔥</span><span id="streakTxt">0 days</span></button>
+  <button id="navHome"><span class="ni">🎮</span><span>Games</span></button>
+  <button id="navSettings"><span class="ni">⚙︎</span><span>Settings</span></button>
+</nav>
+
 <script>
+const VERSION='6';
 const DEFAULT_GAMES=[
-  {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link'},
-  {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link'},
-  {id:'crowdict',name:'Crowdict',url:'https://crowdict.com/',mode:'link'},
-  {id:'chainle',name:'Chainle',url:'https://chainle.io/',mode:'link'},
-  {id:'wordle',name:'Wordle',url:'https://www.nytimes.com/games/wordle/index.html',mode:'link'}
+  {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link',icon:'🦐',color:'rgba(255,107,107,.2)'},
+  {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link',icon:'🎨',color:'rgba(168,85,247,.2)'},
+  {id:'crowdict',name:'Crowdict',url:'https://crowdict.com/',mode:'link',icon:'👥',color:'rgba(59,130,246,.2)'},
+  {id:'chainle',name:'Chainle',url:'https://chainle.io/',mode:'link',icon:'🔗',color:'rgba(245,158,11,.22)'},
+  {id:'wordle',name:'Wordle',url:'https://www.nytimes.com/games/wordle/index.html',mode:'link',icon:'🟩',color:'rgba(34,197,94,.2)'}
 ];
+const DEF=Object.fromEntries(DEFAULT_GAMES.map(g=>[g.id,g]));
+const PALETTE=['rgba(236,72,153,.2)','rgba(20,184,166,.2)','rgba(99,102,241,.2)','rgba(234,179,8,.22)','rgba(239,68,68,.2)','rgba(14,165,233,.2)'];
 const store={
   get(k){try{return JSON.parse(localStorage.getItem('dg_'+k));}catch(e){return null;}},
   set(k,v){try{localStorage.setItem('dg_'+k,JSON.stringify(v));}catch(e){}}
 };
 const $=id=>document.getElementById(id);
+function el(tag,props={},kids=[]){const e=document.createElement(tag);Object.assign(e,props);kids.forEach(k=>e.append(k));return e;}
+
 let games=store.get('games')||DEFAULT_GAMES.map(g=>({...g}));
-// Add any newly included default games to an existing saved list (once each)
-(function(){
+(function migrate(){
   const hadList=!!store.get('games');
-  let known=store.get('knownDefaults')||(hadList?['krillion','paintswirl','wordle']:[]);
+  const known=store.get('knownDefaults')||(hadList?['krillion','paintswirl','wordle']:[]);
   DEFAULT_GAMES.forEach(d=>{if(!known.includes(d.id)&&!games.some(g=>g.id===d.id))games.push({...d});});
   store.set('knownDefaults',DEFAULT_GAMES.map(d=>d.id));
-  // One-time reorder so default games follow the standard order (your own added games stay after them)
   if(store.get('orderVersion')!==2){
     const order=DEFAULT_GAMES.map(d=>d.id);
-    const defs=order.map(id=>games.find(g=>g.id===id)).filter(Boolean);
-    const others=games.filter(g=>!order.includes(g.id));
-    games=defs.concat(others);
+    games=order.map(id=>games.find(g=>g.id===id)).filter(Boolean).concat(games.filter(g=>!order.includes(g.id)));
     store.set('orderVersion',2);
   }
   store.set('games',games);
 })();
 let done=store.get('done')||{date:'',ids:[]};
 let history=store.get('history')||{};
-let currentId=null,view='play';
+let view='home',currentId=null;
 const frames={};
 
 function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function isDone(id){return done.ids.includes(id);}
 function nextUndone(){return games.find(g=>!isDone(g.id));}
+function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
+function iconOf(g){return g.icon||(DEF[g.id]&&DEF[g.id].icon)||(g.name||'?').trim().charAt(0).toUpperCase();}
+function colorOf(g){return g.color||(DEF[g.id]&&DEF[g.id].color)||PALETTE[hash(g.id)%PALETTE.length];}
+function modeOf(g){return g.mode||'link';}
 function normalize(){
-  if(done.date!==today()){done={date:today(),ids:[]};store.set('done',done);currentId=null;}
+  if(done.date!==today()){done={date:today(),ids:[]};store.set('done',done);}
   done.ids=done.ids.filter(id=>games.some(g=>g.id===id));
-  if(!currentId||!games.some(g=>g.id===currentId)){const n=nextUndone();currentId=n?n.id:null;}
+  if(view==='game'&&!games.some(g=>g.id===currentId))view='home';
 }
 function streak(){let s=0;const d=new Date();if(!history[today(d)])d.setDate(d.getDate()-1);while(history[today(d)]){s++;d.setDate(d.getDate()-1);}return s;}
-function el(tag,props={},kids=[]){const e=document.createElement(tag);Object.assign(e,props);kids.forEach(k=>e.append(k));return e;}
+function bestStreak(){
+  const days=Object.keys(history).filter(k=>history[k]).sort();let best=0,run=0,prev=null;
+  days.forEach(k=>{const t=new Date(k+'T12:00:00');run=(prev&&Math.round((t-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=t;});
+  return best;
+}
+function icon(g,cls){const i=el('div',{className:cls,textContent:iconOf(g)});i.style.background=colorOf(g);return i;}
 
 function render(){
-  const steps=$('steps');steps.replaceChildren();
-  games.forEach(g=>{
-    const b=el('button',{className:'step'+(isDone(g.id)?' done':'')+(view==='play'&&g.id===currentId?' cur':''),textContent:(isDone(g.id)?'✓ ':'')+g.name});
-    b.onclick=()=>{view='play';currentId=g.id;render();};
-    steps.append(b);
-  });
+  $('home').hidden=view!=='home';
+  $('game').hidden=view!=='game';
+  $('panel').hidden=!(view==='settings'||view==='stats');
+  $('nav').hidden=view==='game';
+  $('navHome').classList.toggle('on',view==='home');
+  $('navStats').classList.toggle('on',view==='stats');
+  $('navSettings').classList.toggle('on',view==='settings');
   const s=streak();
-  $('meta').textContent=done.ids.length+'/'+games.length+(s?' · 🔥'+s:'');
-  $('manageBtn').textContent=view==='manage'?'✕':'⚙︎';
+  $('streakTxt').textContent=s+(s===1?' day':' days');
 
-  const cur=view==='play'?games.find(g=>g.id===currentId):null;
-  const embed=cur&&cur.mode==='embed';
-
-  Object.keys(frames).forEach(id=>{const g=games.find(x=>x.id===id);if(!g||g.url!==frames[id].dataset.url||g.mode!=='embed'){frames[id].remove();delete frames[id];}});
-  if(embed&&!frames[cur.id]){const f=el('iframe',{src:cur.url,title:cur.name});f.dataset.url=cur.url;f.allow='fullscreen; clipboard-write; autoplay';$('frames').append(f);frames[cur.id]=f;}
-  Object.entries(frames).forEach(([id,f])=>f.hidden=!(embed&&id===cur.id));
-
-  const lv=$('linkView');lv.hidden=!(cur&&!embed);
-  if(!lv.hidden){
-    const a=el('a',{className:'btn primary',href:cur.url,target:'_blank',rel:'noopener',textContent:'▶ Play '+cur.name});
-    a.style.fontSize='1.2rem';a.style.padding='.9rem 1.5rem';
-    lv.replaceChildren(
-      el('div',{className:'big',textContent:isDone(cur.id)?'✅':'🎮'}),
-      el('div',{textContent:cur.name,style:'font-size:1.3rem'}),
-      a,
-      el('div',{className:'meta',textContent:'Opens in a new Safari tab. When you\'re finished, switch back to this tab and tap Done.'})
-    );
-  }
-
-  $('bar').hidden=!cur;
-  if(cur){
-    $('curName').textContent=cur.name;
-    $('openBtn').href=cur.url;
-    $('openBtn').hidden=!embed;
-    $('doneBtn').textContent=isDone(cur.id)?'Undo done':(games.filter(g=>!isDone(g.id)).length>1?'Done ✓ → Next':'Done ✓');
-  }
-
-  const ad=$('allDone');ad.hidden=!(view==='play'&&!cur);
-  if(!ad.hidden){
-    ad.replaceChildren(
-      el('div',{className:'big',textContent:games.length?'🎉':'🎮'}),
-      el('div',{textContent:games.length?'All done for today!':'No games yet — tap ⚙︎ to add some.',style:'font-size:1.2rem'}),
-      el('div',{className:'meta',textContent:games.length?((s?'Streak: '+s+' day'+(s>1?'s':'')+'. ':'')+'New puzzles after midnight.'):''})
-    );
-  }
-
-  const mg=$('manage');mg.hidden=view!=='manage';
-  if(view==='manage')renderManage();
+  if(view==='home')renderHome();
+  renderFrames();
+  if(view==='game')renderGame();
+  if(view==='stats')renderStats();
+  if(view==='settings')renderSettings();
 }
 
-function renderManage(){
-  const mg=$('manage');mg.replaceChildren(el('h3',{textContent:'Your daily games (played in this order)'}));
+function renderHome(){
+  $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const n=games.length,c=done.ids.length;
+  $('pbar').style.width=(n?c/n*100:0)+'%';
+  $('ptext').textContent=n?(c+' of '+n+' done today'):'No games yet';
+  const next=nextUndone(),cta=$('homeCta');cta.replaceChildren();
+  if(next){const b=el('button',{className:'cta primary',textContent:(c?'▶ Continue: ':'▶ Start: ')+next.name});b.onclick=()=>openGame(next.id);cta.append(b);}
+  else if(n){const s=streak();cta.append(el('div',{className:'banner',textContent:'🎉 All done for today!'+(s?' 🔥 '+s+'-day streak.':'')+' New puzzles after midnight.'}));}
+  else{const b=el('button',{className:'cta primary',textContent:'Add games in Settings'});b.onclick=()=>{view='settings';render();};cta.append(b);}
+  const grid=$('grid');grid.replaceChildren();
+  games.forEach(g=>{
+    const d=isDone(g.id),isNext=next&&next.id===g.id;
+    const t=el('button',{className:'tile'+(d?' done':'')+(isNext?' next':'')});
+    t.append(icon(g,'ic'),el('div',{className:'nm',textContent:g.name}),el('div',{className:'st',textContent:d?'Done today':(isNext?'Up next':'Not played')}));
+    if(d)t.append(el('div',{className:'check',textContent:'✓'}));
+    t.onclick=()=>openGame(g.id);
+    grid.append(t);
+  });
+}
+
+function renderFrames(){
+  const cur=view==='game'?games.find(g=>g.id===currentId):null;
+  const embed=cur&&modeOf(cur)==='embed';
+  Object.keys(frames).forEach(id=>{const g=games.find(x=>x.id===id);if(!g||g.url!==frames[id].dataset.url||modeOf(g)!=='embed'){frames[id].remove();delete frames[id];}});
+  if(embed&&!frames[cur.id]){const f=el('iframe',{src:cur.url,title:cur.name});f.dataset.url=cur.url;f.allow='fullscreen; clipboard-write; autoplay';$('frames').append(f);frames[cur.id]=f;}
+  Object.entries(frames).forEach(([id,f])=>f.hidden=!(embed&&id===cur.id));
+}
+
+function renderGame(){
+  const cur=games.find(g=>g.id===currentId);if(!cur)return;
+  const embed=modeOf(cur)==='embed',d=isDone(cur.id);
+  $('gTitle').textContent=cur.name;
+  $('gCount').textContent=(games.indexOf(cur)+1)+' of '+games.length;
+  const lv=$('linkView');lv.hidden=embed;
+  if(!embed){
+    const a=el('a',{className:'btn primary big',href:cur.url,target:'_blank',rel:'noopener',textContent:(d?'↻ Play again':'▶ Play ')+(d?'':cur.name)});
+    lv.replaceChildren(icon(cur,'gic'),el('div',{className:'gname',textContent:cur.name}),
+      d?el('div',{className:'banner',textContent:'✓ Done for today'}):a,
+      el('div',{className:'meta',textContent:d?'Nice! Tap Home to see your other games.':'Opens in a new Safari tab. When you\'re finished, switch back to this tab and tap Done.'}));
+    if(d)lv.append(a);
+  }
+  const ob=$('openBtn');ob.href=cur.url;ob.hidden=!embed;
+  const db=$('doneBtn'),remaining=games.filter(g=>!isDone(g.id)).length;
+  if(d){db.textContent='Undo done';db.className='undo';}
+  else{db.textContent=remaining>1?'Done ✓  Next game →':'Done ✓  Finish 🎉';db.className='main primary';}
+}
+
+function renderStats(){
+  const p=$('panelBody');p.replaceChildren(el('h2',{textContent:'Your streak'}));
+  const total=Object.values(history).filter(Boolean).length;
+  const st=el('div',{className:'stats'});
+  [['🔥 Current',streak()],['🏆 Best',bestStreak()],['✅ Days done',total]].forEach(([l,v])=>st.append(el('div',{},[el('b',{textContent:String(v)}),document.createTextNode(l)])));
+  p.append(st,el('h3',{textContent:'Last 7 days'}));
+  const wk=el('div',{className:'week'});
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const on=!!history[today(d)];
+    const dot=el('div',{className:'dot'+(on?' on':''),textContent:on?'✓':''});
+    wk.append(el('div',{className:'day'},[dot,document.createTextNode(i===0?'Today':d.toLocaleDateString(undefined,{weekday:'short'}))]));}
+  p.append(wk,el('p',{className:'meta',textContent:'A day counts when every game is marked done. Your streak continues as long as you finish all games each day.'}));
+}
+
+function renderSettings(){
+  const p=$('panelBody');p.replaceChildren(el('h2',{textContent:'Settings'}),el('h3',{textContent:'Your games (in play order)'}));
   games.forEach((g,i)=>{
     const up=el('button',{textContent:'↑',disabled:i===0});up.onclick=()=>move(i,-1);
     const dn=el('button',{textContent:'↓',disabled:i===games.length-1});dn.onclick=()=>move(i,1);
-    const md=el('button',{textContent:g.mode==='embed'?'Shown inside':'Opens in Safari'});md.onclick=()=>{g.mode=g.mode==='embed'?'link':'embed';commit();};
+    const md=el('button',{textContent:modeOf(g)==='embed'?'Shown inside':'Opens in Safari'});md.onclick=()=>{g.mode=modeOf(g)==='embed'?'link':'embed';commit();};
     const rm=el('button',{textContent:'Remove'});rm.onclick=()=>{if(confirm('Remove '+g.name+'?')){games.splice(i,1);commit();}};
-    mg.append(el('div',{className:'row'},[el('div',{className:'grow'},[el('div',{textContent:g.name}),el('div',{className:'url',textContent:g.url})]),up,dn,md,rm]));
+    p.append(el('div',{className:'row'},[icon(g,'ic'),el('div',{className:'grow'},[el('div',{textContent:g.name}),el('div',{className:'url',textContent:g.url})]),up,dn,md,rm]));
   });
-  const ni=el('input',{placeholder:'Name (e.g. Wordle)',required:true});
+  p.append(el('h3',{textContent:'Add a game'}));
+  const ii=el('input',{className:'small',placeholder:'😀',maxLength:4,title:'Icon (optional emoji)'});
+  const ni=el('input',{placeholder:'Name',required:true});
   const ui=el('input',{placeholder:'https://…',required:true});
-  const f=el('form',{},[ni,ui,el('button',{type:'submit',className:'primary',textContent:'Add game'})]);
-  f.onsubmit=e=>{e.preventDefault();let url=ui.value.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;games.push({id:'g'+Date.now().toString(36),name:ni.value.trim(),url,mode:'embed'});commit();};
-  mg.append(f,el('p',{className:'meta',textContent:'Tip: if a game shows up blank, switch it to "Opens in Safari".'}));
-  const reset=el('button',{textContent:'Reset to default games'});reset.onclick=()=>{games=DEFAULT_GAMES.map(g=>({...g}));commit();};
-  mg.append(reset);
+  const f=el('form',{},[ii,ni,ui,el('button',{type:'submit',className:'primary',textContent:'Add'})]);
+  f.onsubmit=e=>{e.preventDefault();let url=ui.value.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;
+    const g={id:'g'+Date.now().toString(36),name:ni.value.trim(),url,mode:'link'};if(ii.value.trim())g.icon=ii.value.trim();games.push(g);commit();};
+  p.append(f,el('p',{className:'meta',textContent:'"Opens in Safari" keeps each game\'s own saved progress. "Shown inside" plays it in this page, but the game may forget you\'ve played.'}));
+  const reset=el('button',{textContent:'Reset to default games'});reset.style.marginTop='1rem';
+  reset.onclick=()=>{if(confirm('Reset your game list? Your streak is kept.')){games=DEFAULT_GAMES.map(g=>({...g}));commit();}};
+  p.append(reset,el('p',{className:'meta',textContent:'Version '+VERSION}));
 }
+
 function move(i,d){const [g]=games.splice(i,1);games.splice(i+d,0,g);commit();}
 function commit(){store.set('games',games);normalize();store.set('done',done);render();}
+function openGame(id){currentId=id;view='game';render();}
 
-$('manageBtn').onclick=()=>{view=view==='manage'?'play':'manage';normalize();render();};
+$('navHome').onclick=()=>{view='home';render();};
+$('navStats').onclick=()=>{view='stats';render();};
+$('navSettings').onclick=()=>{view='settings';render();};
+$('backBtn').onclick=()=>{view='home';render();};
 $('doneBtn').onclick=()=>{
   if(!currentId)return;
   if(isDone(currentId)){done.ids=done.ids.filter(x=>x!==currentId);delete history[today()];}
   else{
     done.ids.push(currentId);
     if(games.every(g=>isDone(g.id)))history[today()]=true;
-    const n=nextUndone();currentId=n?n.id:null;
+    const n=nextUndone();
+    if(n)currentId=n.id;else view='home';
   }
   store.set('done',done);store.set('history',history);render();
 };
+
+// Auto-update: if a newer version is on GitHub, reload once to get it
+async function checkUpdate(){
+  try{
+    const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const m=(await r.text()).match(/const VERSION='([^']+)'/);
+    if(m&&m[1]!==VERSION){
+      const key='dg_reloaded_'+m[1];
+      if(sessionStorage.getItem(key))return;
+      sessionStorage.setItem(key,'1');
+      location.replace(location.pathname+'?v='+m[1]);
+    }
+  }catch(e){}
+}
 function checkDay(){if(done.date!==today()){normalize();render();}}
 setInterval(checkDay,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay();});
-normalize();render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDay();checkUpdate();}});
+normalize();render();checkUpdate();
 </script>
 </body>
 </html>
