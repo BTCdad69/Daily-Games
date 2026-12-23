@@ -402,16 +402,14 @@
 <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
 <title>Daily Games</title>
 <style>
-:root{--bg:#f6f6f8;--card:#fff;--text:#111;--muted:#6b6b76;--border:#e4e4ea;--track:#ececf1;--accent:#2563eb;--green:#16a34a;--greenbg:#e6f6ec;--gold:#b45309;--goldbg:#fff4d6;--red:#dc2626}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#1b1b20;--text:#f2f2f5;--muted:#9a9aa5;--border:#2a2a31;--track:#26262d;--accent:#60a5fa;--green:#4ade80;--greenbg:#15291c;--gold:#fbbf24;--goldbg:#2a2110;--red:#f87171}}
+:root{--bg:#f6f6f8;--card:#fff;--text:#111;--muted:#6b6b76;--border:#e4e4ea;--track:#ececf1;--accent:#2563eb;--green:#16a34a;--greenbg:#e6f6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#1b1b20;--text:#f2f2f5;--muted:#9a9aa5;--border:#2a2a31;--track:#26262d;--accent:#60a5fa;--green:#4ade80;--greenbg:#15291c}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--text);font-family:-apple-system,system-ui,sans-serif;padding-top:env(safe-area-inset-top)}
-button,a.btn,input,textarea{font:inherit;color:inherit}
+button,a.btn,input{font:inherit;color:inherit}
 button,a.btn{background:var(--track);border:0;border-radius:.75rem;padding:.6rem 1rem;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
-button:disabled{opacity:.5}
 .primary{background:var(--accent)!important;color:#fff!important}
-.gold{background:var(--gold)!important;color:#fff!important}
 .view{flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{flex:1;overflow:auto;padding:1.1rem 1rem 1.5rem;max-width:44rem;width:100%;margin:0 auto}
 h1{font-size:1.7rem;margin:0}
@@ -433,11 +431,10 @@ h3{font-size:1rem;margin:1.5rem 0 .25rem;color:var(--muted)}
 .tile.next{border:2px solid var(--accent)}
 .tile.next .st{color:var(--accent)}
 .check{position:absolute;top:.55rem;right:.65rem;color:var(--green);font-size:1.1rem}
-nav{display:flex;border-top:1px solid var(--border);background:var(--card);padding:.3rem .25rem calc(.3rem + env(safe-area-inset-bottom))}
-nav button{background:none;flex:1;flex-direction:column;gap:.15rem;font-size:.7rem;color:var(--muted);padding:.4rem .2rem;position:relative}
-nav button .ni{font-size:1.35rem;line-height:1}
+nav{display:flex;border-top:1px solid var(--border);background:var(--card);padding:.3rem .5rem calc(.3rem + env(safe-area-inset-bottom))}
+nav button{background:none;flex:1;flex-direction:column;gap:.15rem;font-size:.72rem;color:var(--muted);padding:.4rem}
+nav button .ni{font-size:1.4rem;line-height:1}
 nav button.on{color:var(--accent)}
-nav .badge{position:absolute;top:.2rem;left:calc(50% + .5rem);width:.6rem;height:.6rem;border-radius:50%;background:var(--gold)}
 .gbar{display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem;border-bottom:1px solid var(--border);background:var(--card)}
 .gbar .t{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gbar button{background:none;padding:.45rem .6rem;color:var(--accent)}
@@ -458,31 +455,14 @@ iframe{border:0;width:100%;height:100%;position:absolute;inset:0;background:#fff
 .day{flex:1;text-align:center;font-size:.75rem;color:var(--muted)}
 .dot{width:2.2rem;height:2.2rem;border-radius:50%;margin:0 auto .3rem;background:var(--track);display:flex;align-items:center;justify-content:center;color:#fff}
 .dot.on{background:var(--green)}
-.reward{margin-top:1rem;padding:1rem;border-radius:1rem;background:var(--goldbg);line-height:1.45}
-.reward.plain{background:var(--card);border:1px solid var(--border)}
-.reward b{font-size:1.05rem}
-.reward>button,.reward>.btn{margin-top:.7rem;width:100%}
-.reward ol{margin:.5rem 0 0;padding-left:1.2rem}
-.reward li{margin:.35rem 0}
-.token{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;background:var(--card);border:1px solid var(--border);border-radius:.6rem;padding:.6rem;margin-top:.6rem;max-height:6rem;overflow:auto;-webkit-user-select:all;user-select:all}
-.wallet-row{background:var(--card);border:1px solid var(--border);border-radius:.9rem;padding:.75rem;margin-top:.6rem}
-.wallet-row .top{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
-.amt{font-size:1.05rem}
-.pill{font-size:.75rem;padding:.2rem .55rem;border-radius:999px;background:var(--track);color:var(--muted);white-space:nowrap}
-.pill.ok{background:var(--greenbg);color:var(--green)}
-.pill.wait{background:var(--goldbg);color:var(--gold)}
-.btnrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
-.btnrow>*{flex:1}
 .row{display:flex;align-items:center;gap:.4rem;padding:.6rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .row .ic{font-size:1.4rem;width:2.4rem;height:2.4rem;border-radius:.7rem;display:flex;align-items:center;justify-content:center}
 .row .grow{flex:1;min-width:7rem}
 .url{font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row button{padding:.4rem .6rem;font-size:.85rem}
 form{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
-form input,form textarea{flex:1;min-width:7rem;padding:.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--card)}
+form input{flex:1;min-width:7rem;padding:.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--card)}
 form input.small{flex:0 0 4.5rem;min-width:0;text-align:center}
-textarea.code,form textarea{width:100%;flex-basis:100%;min-height:6rem;font-family:ui-monospace,monospace;font-size:.72rem;padding:.6rem;border:1px solid var(--border);border-radius:.6rem;background:var(--card)}
-label.chk{display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin-top:.6rem}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -517,14 +497,13 @@ label.chk{display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin-top:.
 </section>
 
 <nav id="nav">
-  <button id="navStats"><span class="ni">🔥</span><span id="streakTxt">0 days</span><span class="badge" id="statsBadge" hidden></span></button>
+  <button id="navStats"><span class="ni">🔥</span><span id="streakTxt">0 days</span></button>
   <button id="navHome"><span class="ni">🎮</span><span>Games</span></button>
-  <button id="navWallet"><span class="ni">👛</span><span>Wallet</span><span class="badge" id="walletBadge" hidden></span></button>
   <button id="navSettings"><span class="ni">⚙︎</span><span>Settings</span></button>
 </nav>
 
 <script>
-const VERSION='10';
+const VERSION='11';
 const DEFAULT_GAMES=[
   {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link',icon:'🦐',color:'rgba(255,107,107,.2)'},
   {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link',icon:'🎨',color:'rgba(168,85,247,.2)'},
@@ -538,6 +517,8 @@ const store={
   get(k){try{return JSON.parse(localStorage.getItem('dg_'+k));}catch(e){return null;}},
   set(k,v){try{localStorage.setItem('dg_'+k,JSON.stringify(v));}catch(e){}}
 };
+// clean up data from the old rewards/wallet feature
+['wallet','wallet2','claims','spentIds','admin','admin3'].forEach(k=>{try{localStorage.removeItem('dg_'+k);}catch(e){}});
 const $=id=>document.getElementById(id);
 function el(tag,props={},kids=[]){const e=document.createElement(tag);Object.assign(e,props);kids.forEach(k=>{if(k)e.append(k);});return e;}
 
@@ -560,8 +541,6 @@ let view='home',currentId=null;
 const frames={};
 
 function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return today(d);}
-function niceDate(s){return new Date(s+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
 function isDone(id){return done.ids.includes(id);}
 function nextUndone(){return games.find(g=>!isDone(g.id));}
 function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
@@ -580,162 +559,22 @@ function bestStreak(){
   return best;
 }
 function icon(g,cls){const i=el('div',{className:cls,textContent:iconOf(g)});i.style.background=colorOf(g);return i;}
-async function copyText(text,btn){
-  const old=btn.textContent;
-  try{await navigator.clipboard.writeText(text);btn.textContent='Copied ✓';}
-  catch(e){btn.textContent='Press and hold the token to copy';}
-  setTimeout(()=>{btn.textContent=old;},1800);
-}
 
-/* ================= Cashu helpers =================
-   Reads Cashu tokens (cashuA / cashuB) and asks the token’s mint whether it has
-   been redeemed yet (NUT-07 check state). That’s how every phone knows when
-   this week’s reward has been taken — no accounts or servers needed. */
-const TE=new TextEncoder(),TD=new TextDecoder();
-function concat(...arrs){const n=arrs.reduce((s,a)=>s+a.length,0),o=new Uint8Array(n);let i=0;arrs.forEach(a=>{o.set(a,i);i+=a.length;});return o;}
-const enc64=buf=>{let s='';new Uint8Array(buf).forEach(b=>{s+=String.fromCharCode(b);});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
-const dec64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/\s/g,'');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
-const toHex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
-function cborDecode(bytes){
-  let i=0;const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
-  function len(ai){if(ai<24)return ai;if(ai===24)return bytes[i++];if(ai===25){const v=dv.getUint16(i);i+=2;return v;}if(ai===26){const v=dv.getUint32(i);i+=4;return v;}if(ai===27){const v=Number(dv.getBigUint64(i));i+=8;return v;}if(ai===31)return -1;throw new Error('bad cbor');}
-  function item(){
-    const ib=bytes[i++],mt=ib>>5,ai=ib&31;
-    if(mt===7){if(ai===20)return false;if(ai===21)return true;if(ai===22||ai===23)return null;if(ai===25){i+=2;return 0;}if(ai===26){const v=dv.getFloat32(i);i+=4;return v;}if(ai===27){const v=dv.getFloat64(i);i+=8;return v;}return ai;}
-    const n=len(ai);
-    if(mt===0)return n;
-    if(mt===1)return -1-n;
-    if(mt===2){if(n<0){const parts=[];while(bytes[i]!==0xff)parts.push(item());i++;return concat(...parts);}const v=bytes.slice(i,i+n);i+=n;return v;}
-    if(mt===3){if(n<0){let s='';while(bytes[i]!==0xff)s+=item();i++;return s;}const v=TD.decode(bytes.slice(i,i+n));i+=n;return v;}
-    if(mt===4){const a=[];if(n<0){while(bytes[i]!==0xff)a.push(item());i++;}else for(let k=0;k<n;k++)a.push(item());return a;}
-    if(mt===5){const o={};if(n<0){while(bytes[i]!==0xff){const k=item();o[k]=item();}i++;}else for(let k=0;k<n;k++){const key=item();o[key]=item();}return o;}
-    if(mt===6)return item();
-    throw new Error('bad cbor');
-  }
-  return item();
-}
-function decodeToken(str){
-  const s=String(str).trim().replace(/^cashu:/i,'');
-  if(s.startsWith('cashuA')){
-    const j=JSON.parse(TD.decode(dec64(s.slice(6))));
-    const e=j.token[0];
-    return {mint:String(e.mint).replace(/\/+$/,''),unit:j.unit||'sat',proofs:e.proofs.map(p=>({amount:p.amount,secret:p.secret}))};
-  }
-  if(s.startsWith('cashuB')){
-    const o=cborDecode(dec64(s.slice(6)));
-    return {mint:String(o.m).replace(/\/+$/,''),unit:o.u||'sat',proofs:(o.t||[]).flatMap(t=>(t.p||[]).map(p=>({amount:p.a,secret:p.s})))};
-  }
-  throw new Error('Not a Cashu token');
-}
-const P=2n**256n-2n**32n-977n;
-function modpow(b,e,m){let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n;}return r;}
-function isX(x){if(x>=P)return false;const a=(x*x%P*x+7n)%P;return a===0n||modpow(a,(P-1n)/2n,P)===1n;}
-async function sha256(b){return new Uint8Array(await crypto.subtle.digest('SHA-256',b));}
-async function hashToCurve(secret){
-  const msg=await sha256(concat(TE.encode('Secp256k1_HashToCurve_Cashu_'),TE.encode(secret)));
-  for(let c=0;c<65536;c++){
-    const cb=new Uint8Array(4);new DataView(cb.buffer).setUint32(0,c,true);
-    const h=await sha256(concat(msg,cb));
-    const hex=toHex(h);
-    if(isX(BigInt('0x'+hex)))return '02'+hex;
-  }
-  throw new Error('hash_to_curve failed');
-}
-async function checkStates(mint,ys){
-  const r=await fetch(mint+'/v1/checkstate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({Ys:ys})});
-  if(!r.ok)throw new Error('mint '+r.status);
-  const d=await r.json();const m={};(d.states||[]).forEach(s=>{m[s.Y]=s.state;});return m;
-}
-// status for a group of items: 'unspent' | 'spent' | 'unknown'
-async function statusOf(items){
-  const out={};const byMint={};
-  items.forEach(it=>{(byMint[it.mint]=byMint[it.mint]||[]).push(it);});
-  for(const [mint,list] of Object.entries(byMint)){
-    try{
-      const m=await checkStates(mint,list.flatMap(it=>it.ys));
-      list.forEach(it=>{const st=it.ys.map(y=>m[y]);out[it.id]=st.some(s=>s==='SPENT'||s==='PENDING')?'spent':(st.every(s=>s==='UNSPENT')?'unspent':'unknown');});
-    }catch(e){list.forEach(it=>{out[it.id]='unknown';});}
-  }
-  return out;
-}
-// light scrambling so tokens aren’t plain text in the public file (NOT real security)
-const OBF=TE.encode('daily-games-rewards');
-const xor=b=>b.map((x,i)=>x^OBF[i%OBF.length]);
-const obf=s=>enc64(xor(TE.encode(s)));
-const deobf=s=>TD.decode(xor(dec64(s)));
-
-/* ================= Shared weekly reward ================= */
-let rewards={items:[]};
-let statuses={};                                   // item id -> 'unspent'|'spent'|'unknown'
-let spentIds=new Set(store.get('spentIds')||[]);   // redeemed tokens never come back, so remember them
-let claims=store.get('claims')||[];                // tokens this phone has claimed
-let claimStatus={};
-let rewardMsg='',justClaimed=null;
-function saveSpent(){store.set('spentIds',[...spentIds]);}
-async function refreshRewards(){
-  try{
-    const r=await fetch('rewards.json?t='+Date.now(),{cache:'no-store'});
-    if(r.ok){const d=await r.json();rewards={items:Array.isArray(d.items)?d.items:[]};}
-  }catch(e){}
-  const t=today();
-  const released=rewards.items.filter(i=>i.avail<=t&&!spentIds.has(i.id));
-  const toCheck=released.concat(claims.filter(c=>!spentIds.has(c.id)&&!released.some(i=>i.id===c.id)));
-  if(toCheck.length){
-    const st=await statusOf(toCheck);
-    Object.entries(st).forEach(([id,s])=>{statuses[id]=s;if(s==='spent')spentIds.add(id);});
-    saveSpent();
-  }
-  render();
-}
-function stateOf(id){return spentIds.has(id)?'spent':(statuses[id]||'unknown');}
-function offer(){
-  const t=today(),mine=new Set(claims.map(c=>c.id));
-  return rewards.items.filter(i=>i.avail<=t&&stateOf(i.id)!=='spent'&&!mine.has(i.id)).sort((a,b)=>a.avail<b.avail?-1:1)[0]||null;
-}
-function nextUnlock(){
-  const t=today();
-  return rewards.items.filter(i=>i.avail>t).sort((a,b)=>a.avail<b.avail?-1:1)[0]||null;
-}
-function cycleDays(){
-  const last=claims.length?claims.map(c=>c.date).sort().pop():'';
-  let c=0;const d=new Date();if(!history[today(d)])d.setDate(d.getDate()-1);
-  while(true){const k=today(d);if(k<=last||!history[k])break;c++;d.setDate(d.getDate()-1);}
-  return c;
-}
-function canClaim(){return !!offer()&&cycleDays()>=7;}
-function unredeemed(){return claims.filter(c=>stateOf(c.id)!=='spent');}
-async function claim(btn){
-  const it=offer();if(!it||cycleDays()<7)return;
-  btn.disabled=true;btn.textContent='Claiming…';
-  const st=(await statusOf([it]))[it.id];
-  if(st==='spent'){spentIds.add(it.id);saveSpent();rewardMsg='So close! Someone else just claimed this one. Keep your streak going for the next reward.';render();return;}
-  let tk;try{tk=deobf(it.t);}catch(e){rewardMsg='This reward couldn’t be read.';render();return;}
-  const c={id:it.id,tk,amt:it.amt,mint:it.mint,ys:it.ys,date:today()};
-  claims.push(c);store.set('claims',claims);
-  justClaimed=c;rewardMsg='';render();
-}
-
-/* ================= Render ================= */
 function render(){
   $('home').hidden=view!=='home';
   $('game').hidden=view!=='game';
-  $('panel').hidden=!['settings','stats','wallet','admin'].includes(view);
-  $('nav').hidden=view==='game'||view==='admin';
+  $('panel').hidden=!(view==='settings'||view==='stats');
+  $('nav').hidden=view==='game';
   $('navHome').classList.toggle('on',view==='home');
   $('navStats').classList.toggle('on',view==='stats');
-  $('navWallet').classList.toggle('on',view==='wallet');
   $('navSettings').classList.toggle('on',view==='settings');
   const s=streak();
   $('streakTxt').textContent=s+(s===1?' day':' days');
-  $('statsBadge').hidden=!canClaim();
-  $('walletBadge').hidden=!unredeemed().length;
   if(view==='home')renderHome();
   renderFrames();
   if(view==='game')renderGame();
   if(view==='stats')renderStats();
-  if(view==='wallet')renderWallet();
   if(view==='settings')renderSettings();
-  if(view==='admin')renderAdmin();
 }
 
 function renderHome(){
@@ -747,7 +586,6 @@ function renderHome(){
   if(next){const b=el('button',{className:'cta primary',textContent:(c?'▶ Continue: ':'▶ Start: ')+next.name});b.onclick=()=>openGame(next.id);cta.append(b);}
   else if(n){const s=streak();cta.append(el('div',{className:'banner',textContent:'🎉 All done for today!'+(s?' 🔥 '+s+'-day streak.':'')+' New puzzles after midnight.'}));}
   else{const b=el('button',{className:'cta primary',textContent:'Add games in Settings'});b.onclick=()=>{view='settings';render();};cta.append(b);}
-  if(canClaim()){const b=el('button',{className:'cta gold',textContent:'🎁 Claim '+offer().amt+' sats — you hit 7 days!'});b.onclick=()=>{view='stats';render();};cta.append(b);}
   const grid=$('grid');grid.replaceChildren();
   games.forEach(g=>{
     const d=isDone(g.id),isNext=next&&next.id===g.id;
@@ -786,38 +624,6 @@ function renderGame(){
   else{db.textContent=remaining>1?'Done ✓  Next game →':'Done ✓  Finish 🎉';db.className='main primary';}
 }
 
-function howToRedeem(){
-  return el('ol',{},[
-    el('li',{textContent:'Get a free Cashu wallet: Minibits or eNuts from the App Store, or use cashu.me in Safari (no download needed).'}),
-    el('li',{textContent:'In the wallet, tap Receive (or the paste/scan button).'}),
-    el('li',{textContent:'Paste your token. The sats are yours once the wallet accepts it.'})
-  ]);
-}
-function rewardCards(){
-  const out=[];
-  if(justClaimed){
-    const b=el('button',{className:'primary',textContent:'Copy Cashu token'});b.onclick=()=>copyText(justClaimed.tk,b);
-    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎉 You won '+justClaimed.amt+' sats!'}),
-      el('div',{textContent:'⚠️ The sats aren’t yours yet! Others can claim this same token, but only ONE person can redeem it. The first to paste it into a Cashu wallet gets the sats, so redeem it now.'}),
-      el('div',{className:'token',textContent:justClaimed.tk}),b,howToRedeem(),
-      el('div',{className:'meta',textContent:'It’s also saved in 👛 Wallet.'})]));
-    return out;
-  }
-  const it=offer(),cyc=cycleDays();
-  if(it&&cyc>=7){
-    const b=el('button',{className:'gold',textContent:'Claim '+it.amt+' sats'});b.onclick=()=>claim(b);
-    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎁 Claim '+it.amt+' sats for completing all 7 days!'}),el('div',{textContent:'⚠️ Heads up: more than one person can claim this token, but only ONE person can redeem it. The first to paste it into a Cashu wallet gets the sats. See 👛 Wallet for how.'}),b]));
-  }else if(it){
-    out.push(el('div',{className:'reward'},[el('b',{textContent:'🎁 '+it.amt+' sats up for grabs'}),el('div',{textContent:'Finish all games 7 days in a row to claim it. You’re at '+cyc+'/7.'}),el('div',{className:'meta',textContent:'More than one person can claim it, but only the first to redeem it in a Cashu wallet gets the sats.'})]));
-  }else{
-    const nx=nextUnlock();
-    if(nx)out.push(el('div',{className:'reward plain'},[el('b',{textContent:'⏳ Next reward unlocks '+niceDate(nx.avail)}),el('div',{className:'meta',textContent:'Keep your streak going so you’re ready.'})]));
-    else if(rewards.items.length)out.push(el('div',{className:'reward plain'},[el('b',{textContent:'This week’s reward has been claimed'}),el('div',{className:'meta',textContent:'Keep your streak going — a new one will show up here.'})]));
-  }
-  if(rewardMsg)out.push(el('p',{className:'meta',textContent:rewardMsg}));
-  return out;
-}
-
 function renderStats(){
   const p=$('panelBody');p.replaceChildren(el('h2',{textContent:'Your streak'}));
   const total=Object.values(history).filter(Boolean).length;
@@ -828,30 +634,7 @@ function renderStats(){
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const on=!!history[today(d)];
     const dot=el('div',{className:'dot'+(on?' on':''),textContent:on?'✓':''});
     wk.append(el('div',{className:'day'},[dot,document.createTextNode(i===0?'Today':d.toLocaleDateString(undefined,{weekday:'short'}))]));}
-  p.append(wk);
-  rewardCards().forEach(c=>p.append(c));
-  p.append(el('p',{className:'meta',textContent:'A day counts when every game is marked done.'}));
-}
-
-function renderWallet(){
-  const p=$('panelBody');p.replaceChildren(el('h2',{textContent:'👛 Wallet'}));
-  if(!claims.length){
-    p.append(el('div',{className:'reward plain'},[el('b',{textContent:'No sats yet'}),el('div',{className:'meta',textContent:'When a reward is up, the first person to finish all games 7 days in a row can claim it in 🔥 Streak. Your tokens are kept here.'})]));
-    return;
-  }
-  p.append(el('div',{className:'reward'},[el('b',{textContent:'⚠️ Claiming isn’t the same as receiving'}),el('div',{textContent:'More than one person can claim the same token, but only ONE person can redeem it. The sats go to whoever pastes it into a Cashu wallet first. Redeem as soon as you can.'})]));
-  p.append(el('div',{className:'reward plain'},[el('b',{textContent:'How to get your sats'}),howToRedeem()]));
-  p.append(el('h3',{textContent:'Your tokens'}));
-  claims.slice().sort((a,b)=>a.date<b.date?1:-1).forEach(c=>{
-    const s=stateOf(c.id);
-    const pill=el('span',{className:'pill '+(s==='spent'?'ok':'wait'),textContent:s==='spent'?'Redeemed ✓':'Not redeemed yet'});
-    const b=el('button',{className:s==='spent'?'':'primary',textContent:'Copy Cashu token'});b.onclick=()=>copyText(c.tk,b);
-    p.append(el('div',{className:'wallet-row'},[el('div',{className:'top'},[el('div',{className:'amt',textContent:c.amt+' sats'}),pill]),
-      el('div',{className:'meta',textContent:'Won '+niceDate(c.date)+(s==='spent'?' · If this wasn’t you, someone else redeemed it first.':' · Paste it into a Cashu wallet soon.')}),
-      el('div',{className:'token',textContent:c.tk}),el('div',{className:'btnrow'},[b])]));
-  });
-  const rf=el('button',{textContent:'↻ Refresh status'});rf.style.marginTop='1rem';rf.onclick=async()=>{rf.disabled=true;rf.textContent='Checking…';await refreshRewards();};
-  p.append(rf);
+  p.append(wk,el('p',{className:'meta',textContent:'A day counts when every game is marked done. Your streak continues as long as you finish all games each day.'}));
 }
 
 function renderSettings(){
@@ -873,90 +656,7 @@ function renderSettings(){
   p.append(f,el('p',{className:'meta',textContent:'“Opens in Safari” keeps each game’s own saved progress. “Shown inside” plays it in this page, but the game may forget you’ve played.'}));
   const reset=el('button',{textContent:'Reset to default games'});reset.style.marginTop='1rem';
   reset.onclick=()=>{if(confirm('Reset your game list? Your streak is kept.')){games=DEFAULT_GAMES.map(g=>({...g}));commit();}};
-  p.append(reset);
-  const ver=el('p',{className:'meta',textContent:'Version '+VERSION});
-  let taps=0;ver.onclick=()=>{if(++taps>=5){taps=0;openAdmin();}};
-  p.append(ver);
-}
-
-/* ================= Admin (hidden: tap Version 5 times) ================= */
-let A=store.get('admin3')||{pending:[]};
-let adminLive={lastAvail:'',items:[]},adminStatus={},adminMsg='',pruneSpent=true;
-function saveA(){store.set('admin3',A);}
-function lastAvail(){return [adminLive.lastAvail||''].concat(adminLive.items.map(i=>i.avail),A.pending.map(i=>i.avail)).sort().pop()||'';}
-function adminFile(){
-  let items=adminLive.items.concat(A.pending);
-  if(pruneSpent)items=items.filter(i=>adminStatus[i.id]!=='spent');
-  return JSON.stringify({version:3,lastAvail:lastAvail(),items},null,1);
-}
-async function openAdmin(){
-  view='admin';adminMsg='Checking your rewards…';render();
-  try{const r=await fetch('rewards.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();adminLive={lastAvail:d.lastAvail||'',items:Array.isArray(d.items)?d.items.filter(i=>i.ys):[]};}}catch(e){}
-  const live=new Set(adminLive.items.map(i=>i.id));
-  A.pending=A.pending.filter(i=>!live.has(i.id));saveA();
-  adminStatus=await statusOf(adminLive.items.concat(A.pending));
-  adminMsg='';render();
-}
-function renderAdmin(){
-  const p=$('panelBody');p.replaceChildren(el('h2',{textContent:'Admin · weekly rewards'}));
-  if(adminMsg)p.append(el('p',{className:'meta',textContent:adminMsg}));
-  const t=today(),all=adminLive.items.concat(A.pending);
-  const isSpent=i=>adminStatus[i.id]==='spent';
-  const open=all.filter(i=>!isSpent(i));
-  p.append(el('div',{className:'reward '+(open.length?'plain':'')},[
-    el('b',{textContent:open.length?('✅ '+open.length+' unclaimed token'+(open.length>1?'s':'')+' — nothing to do this week'):'📭 All tokens claimed — add more below'}),
-    el('div',{className:'meta',textContent:'Claimed means the token has been redeemed in a Cashu wallet (checked with the mint).'})
-  ]));
-  p.append(el('h3',{textContent:'Tokens'}));
-  if(!all.length)p.append(el('p',{className:'meta',textContent:'None yet.'}));
-  all.slice().sort((a,b)=>a.avail<b.avail?-1:1).forEach(i=>{
-    const s=adminStatus[i.id]||'unknown',pend=A.pending.includes(i);
-    const label=s==='spent'?'✅ Claimed':(s==='unknown'?'❔ Couldn’t check':(i.avail<=t?'🟢 Up for grabs':'⏳ Unlocks '+niceDate(i.avail)));
-    p.append(el('div',{className:'row'},[el('div',{className:'grow'},[el('div',{textContent:i.amt+' sats · '+label}),el('div',{className:'url',textContent:'From '+niceDate(i.avail)+' · '+i.mint.replace(/^https?:\/\//,'')+(pend?' · not on GitHub yet':'')})])]));
-  });
-
-  p.append(el('h3',{textContent:'Add tokens'}));
-  const tk=el('textarea',{placeholder:'Paste Cashu tokens, one per line. Each one is a separate weekly reward.'});
-  const sb=el('button',{type:'submit',className:'primary',textContent:'Add tokens'});
-  const f=el('form',{},[tk,sb]);
-  f.onsubmit=async e=>{
-    e.preventDefault();
-    const list=tk.value.split(/\s+/).map(s=>s.trim()).filter(Boolean);if(!list.length)return;
-    sb.disabled=true;sb.textContent='Checking tokens…';
-    const added=[],errors=[];
-    let next=lastAvail()?addDays(lastAvail(),7):t;if(next<t)next=t;
-    for(const s of list){
-      try{
-        const d=decodeToken(s);
-        if(!d.proofs.length)throw new Error('empty');
-        const amt=d.proofs.reduce((a,p)=>a+Number(p.amount||0),0);
-        const ys=[];for(const pr of d.proofs)ys.push(await hashToCurve(pr.secret));
-        const it={id:'r'+enc64(crypto.getRandomValues(new Uint8Array(9))),avail:next,amt,unit:d.unit,mint:d.mint,ys,t:obf(s)};
-        const st=(await statusOf([it]))[it.id];
-        if(st==='spent'){errors.push('One token was already spent and was skipped.');continue;}
-        if(st==='unknown')errors.push('Couldn’t reach the mint for one token (added anyway).');
-        A.pending.push(it);adminStatus[it.id]=st;added.push(it);next=addDays(next,7);
-      }catch(err){errors.push('One line isn’t a valid Cashu token and was skipped.');}
-    }
-    saveA();
-    adminMsg=(added.length?'Added '+added.length+' token'+(added.length>1?'s':'')+'. First one unlocks '+niceDate(added[0].avail)+(added.length>1?', then one every 7 days':'')+'. ':'')+errors.join(' ');
-    render();
-  };
-  p.append(f,el('p',{className:'meta',textContent:'Rewards unlock one at a time, at least 7 days apart. Only one reward is ever offered at once.'}));
-
-  const spentCount=all.filter(isSpent).length;
-  const fileChanged=A.pending.length||(pruneSpent&&adminLive.items.some(isSpent));
-  p.append(el('h3',{textContent:'Update rewards.json on GitHub'}));
-  const chk=el('input',{type:'checkbox',checked:pruneSpent});chk.onchange=()=>{pruneSpent=chk.checked;render();};
-  p.append(el('label',{className:'chk'},[chk,document.createTextNode('Remove claimed tokens from the file ('+spentCount+')')]));
-  if(!fileChanged){p.append(el('p',{className:'meta',textContent:'✓ rewards.json on GitHub is up to date.'}));}
-  else{
-    const text=adminFile();
-    const cb=el('button',{className:'primary',textContent:'Copy rewards.json'});cb.onclick=()=>copyText(text,cb);
-    const box=el('textarea',{className:'code',value:text,readOnly:true});box.style.marginTop='.5rem';
-    p.append(el('p',{className:'meta',textContent:'Copy the whole file, then in your repo open rewards.json → ✏️ → select all → paste → Commit changes. (First time: Add file → Create new file → name it rewards.json.)'}),el('div',{className:'btnrow'},[cb]),box);
-  }
-  const back=el('button',{textContent:'‹ Back to Settings'});back.style.marginTop='1.25rem';back.onclick=()=>{view='settings';render();};p.append(back);
+  p.append(reset,el('p',{className:'meta',textContent:'Version '+VERSION}));
 }
 
 function move(i,d){const [g]=games.splice(i,1);games.splice(i+d,0,g);commit();}
@@ -964,8 +664,7 @@ function commit(){store.set('games',games);normalize();store.set('done',done);re
 function openGame(id){currentId=id;view='game';render();}
 
 $('navHome').onclick=()=>{view='home';render();};
-$('navStats').onclick=()=>{view='stats';rewardMsg='';render();refreshRewards();};
-$('navWallet').onclick=()=>{view='wallet';render();refreshRewards();};
+$('navStats').onclick=()=>{view='stats';render();};
 $('navSettings').onclick=()=>{view='settings';render();};
 $('backBtn').onclick=()=>{view='home';render();};
 $('doneBtn').onclick=()=>{
@@ -995,8 +694,8 @@ async function checkUpdate(){
 }
 function checkDay(){if(done.date!==today()){normalize();render();}}
 setInterval(checkDay,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDay();checkUpdate();refreshRewards();}});
-normalize();render();checkUpdate();refreshRewards();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDay();checkUpdate();}});
+normalize();render();checkUpdate();
 </script>
 </body>
 </html>
