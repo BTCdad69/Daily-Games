@@ -450,6 +450,8 @@ form input{flex:1;min-width:8rem;padding:.5rem;border:1px solid var(--border);bo
 const DEFAULT_GAMES=[
   {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link'},
   {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link'},
+  {id:'crowdict',name:'Crowdict',url:'https://crowdict.com/',mode:'link'},
+  {id:'chainle',name:'Chainle',url:'https://chainle.io/',mode:'link'},
   {id:'wordle',name:'Wordle',url:'https://www.nytimes.com/games/wordle/index.html',mode:'link'}
 ];
 const store={
@@ -458,6 +460,22 @@ const store={
 };
 const $=id=>document.getElementById(id);
 let games=store.get('games')||DEFAULT_GAMES.map(g=>({...g}));
+// Add any newly included default games to an existing saved list (once each)
+(function(){
+  const hadList=!!store.get('games');
+  let known=store.get('knownDefaults')||(hadList?['krillion','paintswirl','wordle']:[]);
+  DEFAULT_GAMES.forEach(d=>{if(!known.includes(d.id)&&!games.some(g=>g.id===d.id))games.push({...d});});
+  store.set('knownDefaults',DEFAULT_GAMES.map(d=>d.id));
+  // One-time reorder so default games follow the standard order (your own added games stay after them)
+  if(store.get('orderVersion')!==2){
+    const order=DEFAULT_GAMES.map(d=>d.id);
+    const defs=order.map(id=>games.find(g=>g.id===id)).filter(Boolean);
+    const others=games.filter(g=>!order.includes(g.id));
+    games=defs.concat(others);
+    store.set('orderVersion',2);
+  }
+  store.set('games',games);
+})();
 let done=store.get('done')||{date:'',ids:[]};
 let history=store.get('history')||{};
 let currentId=null,view='play';
@@ -539,7 +557,7 @@ function renderManage(){
   const f=el('form',{},[ni,ui,el('button',{type:'submit',className:'primary',textContent:'Add game'})]);
   f.onsubmit=e=>{e.preventDefault();let url=ui.value.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;games.push({id:'g'+Date.now().toString(36),name:ni.value.trim(),url,mode:'embed'});commit();};
   mg.append(f,el('p',{className:'meta',textContent:'Tip: if a game shows up blank, switch it to "Opens in Safari".'}));
-  const reset=el('button',{textContent:'Reset to Krillion + PaintSwirl + Wordle'});reset.onclick=()=>{games=DEFAULT_GAMES.map(g=>({...g}));commit();};
+  const reset=el('button',{textContent:'Reset to default games'});reset.onclick=()=>{games=DEFAULT_GAMES.map(g=>({...g}));commit();};
   mg.append(reset);
 }
 function move(i,d){const [g]=games.splice(i,1);games.splice(i+d,0,g);commit();}
