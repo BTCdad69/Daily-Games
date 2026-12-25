@@ -503,12 +503,13 @@ form input.small{flex:0 0 4.5rem;min-width:0;text-align:center}
 </nav>
 
 <script>
-const VERSION='11';
+const VERSION='12';
 const DEFAULT_GAMES=[
   {id:'krillion',name:'Krillion',url:'https://krillion.io/',mode:'link',icon:'🦐',color:'rgba(255,107,107,.2)'},
   {id:'paintswirl',name:'PaintSwirl',url:'https://paintswirl.com/',mode:'link',icon:'🎨',color:'rgba(168,85,247,.2)'},
   {id:'crowdict',name:'Crowdict',url:'https://crowdict.com/',mode:'link',icon:'👥',color:'rgba(59,130,246,.2)'},
   {id:'chainle',name:'Chainle',url:'https://chainle.io/',mode:'link',icon:'🔗',color:'rgba(245,158,11,.22)'},
+  {id:'colormatch',name:'Color Matching',url:'https://aoicolormixing.com/match/',mode:'link',icon:'🌈',color:'rgba(236,72,153,.2)'},
   {id:'wordle',name:'Wordle',url:'https://www.nytimes.com/games/wordle/index.html',mode:'link',icon:'🟩',color:'rgba(34,197,94,.2)'}
 ];
 const DEF=Object.fromEntries(DEFAULT_GAMES.map(g=>[g.id,g]));
@@ -526,7 +527,13 @@ let games=store.get('games')||DEFAULT_GAMES.map(g=>({...g}));
 (function migrate(){
   const hadList=!!store.get('games');
   const known=store.get('knownDefaults')||(hadList?['krillion','paintswirl','wordle']:[]);
-  DEFAULT_GAMES.forEach(d=>{if(!known.includes(d.id)&&!games.some(g=>g.id===d.id))games.push({...d});});
+  DEFAULT_GAMES.forEach((d,di)=>{
+    if(known.includes(d.id)||games.some(g=>g.id===d.id))return;
+    // put a new game right after the game that comes before it in the default list
+    let at=games.length;
+    for(let j=di-1;j>=0;j--){const k=games.findIndex(g=>g.id===DEFAULT_GAMES[j].id);if(k>=0){at=k+1;break;}}
+    games.splice(at,0,{...d});
+  });
   store.set('knownDefaults',DEFAULT_GAMES.map(d=>d.id));
   if(store.get('orderVersion')!==2){
     const order=DEFAULT_GAMES.map(d=>d.id);
